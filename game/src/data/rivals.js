@@ -1,0 +1,98 @@
+// Lima rival AI dengan habits yang benar-benar berbeda cara menimbang
+// langkah (bobot dipakai di ai/rival-brain.js). Panel intent selalu
+// menunjukkan motif + posisi incaran + alasan singkatnya (gate G-CG2).
+
+export const RIVALS = [
+  {
+    id: "sari",
+    name: "Sari Wulandari",
+    title: "Penyelesai Pola",
+    habit: "finisher",
+    motif: "mega",
+    color: "#3fa7d6",
+    soft: "rgba(63,167,214,.4)",
+    desc: "Sabar menyusun baris dan kolom. Begitu polanya tinggal satu sel, ia menyelesaikannya tanpa ampun — blokir telegrafnya atau kehilangan combo.",
+    weights: { score: 1.0, combo: 2.2, block: 0.5, counter: 0.7, cheap: 0.2, center: 0.6, corner: 0.3, mimic: 0 },
+    taunts: [
+      "Barisku tinggal satu jahitan lagi.",
+      "Kamu lihat polanya? Aku juga.",
+      "Sabar itu juga senjata, tahu.",
+    ],
+    loseLine: "Barisku putus di jahitan terakhir… kain ini milikmu.",
+    winLine: "Pola yang selesai tidak bisa dibantah. Kainku.",
+  },
+  {
+    id: "bimo",
+    name: "Bimo Prasetyo",
+    title: "Pemblokir Ulung",
+    habit: "blocker",
+    motif: "parang",
+    color: "#e4572e",
+    soft: "rgba(228,87,46,.4)",
+    desc: "Tidak mengejar combo sendiri — ia membaca polamu dan menaruh kartu tepat di sel yang kamu butuhkan. Lawan dia dengan dua ancaman sekaligus.",
+    weights: { score: 0.8, combo: 0.8, block: 2.6, counter: 1.0, cheap: 0.4, center: 0.8, corner: 0.5, mimic: 0 },
+    taunts: [
+      "Sel itu? Sudah kupesan duluan.",
+      "Polamu bagus. Sayang tidak jadi.",
+      "Aku tidak perlu menang cepat. Cukup kamu tidak jadi.",
+    ],
+    loseLine: "Dua ancaman sekaligus… aku hanya punya satu kartu.",
+    winLine: "Semua jalanmu tertutup. Kain ini milikku.",
+  },
+  {
+    id: "laras",
+    name: "Laras Ayuningtyas",
+    title: "Pemburu Combo",
+    habit: "hunter",
+    motif: "truntum",
+    color: "#9b7ede",
+    soft: "rgba(155,126,222,.42)",
+    desc: "Memburu combo besar dan counter tetangga. Ia rela membayar benang mahal demi satu ledakan poin — paksa dia boros di awal kain.",
+    weights: { score: 1.1, combo: 2.8, block: 0.4, counter: 1.8, cheap: -0.4, center: 0.5, corner: 0.2, mimic: 0 },
+    taunts: [
+      "Satu combo besar lebih baik dari tiga langkah aman.",
+      "Bintangku sudah sejajar. Lihat saja.",
+      "Benang mahal? Poinnya lebih mahal.",
+    ],
+    loseLine: "Combo besarku tidak pernah meledak… selamat.",
+    winLine: "Ledakan combo memang tidak pernah bohong.",
+  },
+  {
+    id: "darma",
+    name: "Darma Kusuma",
+    title: "Penimbun Benang",
+    habit: "hoarder",
+    motif: "kawung",
+    color: "#f2b134",
+    soft: "rgba(242,177,52,.4)",
+    desc: "Main murah di awal, menimbun benang, lalu menumpahkan kartu 8-9 di akhir kain. Kunci keunggulanmu sebelum gudangnya dibuka.",
+    weights: { score: 0.9, combo: 1.0, block: 0.6, counter: 0.6, cheap: 2.0, center: 0.4, corner: 0.7, mimic: 0 },
+    taunts: [
+      "Kartu kecil dulu. Yang besar sedang menunggu.",
+      "Benangku masih utuh. Benangmu?",
+      "Akhir kain adalah milik yang sabar menimbun.",
+    ],
+    loseLine: "Gudangku dibuka terlalu terlambat…",
+    winLine: "Di akhir kain, yang berbenang yang berkuasa.",
+  },
+  {
+    id: "ratna",
+    name: "Ratna Puspita",
+    title: "Peniru Motif",
+    habit: "mimic",
+    motif: "sekar",
+    color: "#4fbf7a",
+    soft: "rgba(79,191,122,.4)",
+    desc: "Meniru motif terakhir yang kamu mainkan dan memutarnya jadi counter untukmu. Ganti-ganti motifmu supaya tiruannya meleset.",
+    weights: { score: 1.0, combo: 1.2, block: 0.9, counter: 1.4, cheap: 0.3, center: 0.6, corner: 0.4, mimic: 2.4 },
+    taunts: [
+      "Motifmu bagus. Kupinjam, ya.",
+      "Aku belajar dari kainmu sendiri.",
+      "Setiap langkahmu adalah guruku.",
+    ],
+    loseLine: "Kamu mengganti motif terlalu sering untuk kutiru.",
+    winLine: "Tiruan yang sempurna mengalahkan aslinya.",
+  },
+];
+
+export const RIVAL_BY_ID = Object.fromEntries(RIVALS.map((r) => [r.id, r]));
