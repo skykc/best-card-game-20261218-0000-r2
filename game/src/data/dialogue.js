@@ -71,3 +71,27 @@ export function comboReaction(rivalId, turnCount) {
   if (!lines) return null;
   return lines[turnCount % lines.length];
 }
+
+// Komentar empu bengkel saat draft dipilih, menurut jenis tawarannya.
+export const DRAFT_COMMENTS = {
+  card: [
+    "Empu bengkel: “Kartu pusaka itu berat di tangan, ringan di kain. Bawa.”",
+    "Empu bengkel: “Pilihan berani. Dekmu sekarang punya gigi.”",
+    "Empu bengkel: “Kartu itu menunggu pemilik yang berani membayar benangnya.”",
+  ],
+  relic: [
+    "Empu bengkel: “Relik mengubah bengkel, bukan hanya satu kain. Bijak.”",
+    "Empu bengkel: “Benda itu akan bekerja untukmu di setiap kain berikutnya.”",
+    "Empu bengkel: “Yang sabar membangun bengkel, yang menang di kain terakhir.”",
+  ],
+  supply: [
+    "Empu bengkel: “Bekal untuk kain berikutnya. Jangan dihabiskan di giliran pertama.”",
+    "Empu bengkel: “Resource di tangan lebih baik daripada rencana di kepala.”",
+    "Empu bengkel: “Kain berikutnya akan terasa lebih ringan dengan bekal itu.”",
+  ],
+};
+
+export function draftComment(kind, clothIndex) {
+  const lines = DRAFT_COMMENTS[kind] ?? DRAFT_COMMENTS.card;
+  return lines[clothIndex % lines.length];
+}

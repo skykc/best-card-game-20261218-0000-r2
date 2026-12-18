@@ -8,7 +8,7 @@ import { CLOTHS, DRAFT_POOL } from "./data/campaign.js";
 import { RIVAL_BY_ID } from "./data/rivals.js";
 import { starterDeckIds, CARD_BY_ID } from "./data/cards.js";
 import { motifName, MOTIF_BY_ID } from "./data/motifs.js";
-import { clothDialogue, comboReaction } from "./data/dialogue.js";
+import { clothDialogue, comboReaction, draftComment } from "./data/dialogue.js";
 import { unlockedAchievements } from "./data/achievements.js";
 import {
   createMatch, applyMove, cloneState, evaluate, startTurn, isClothOver,
@@ -382,6 +382,8 @@ function pickDraft(index) {
   saveGame();
   sfx.draft();
   startCloth();
+  logEvent(`<i>${draftComment(choice.kind, campaign.clothIndex)}</i>`);
+  render();
 }
 
 function doHint() {
